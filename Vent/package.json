@@ -1,0 +1,16 @@
+﻿{
+  "name": "vent-fullstack",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["backend","frontend"],
+  "scripts": {
+    "install:all": "npm install --workspaces",
+    "dev": "concurrently \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start": "node backend/server.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
